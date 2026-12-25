@@ -1,13 +1,15 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- Bitte keine Suchmaschinen-Indexierung. Das ist KEIN Passwortschutz. -->
-  <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#f5f0e9">
-  <title>Relationship Q&A</title>
-  <style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#f5f0e9">
+<title>Private Q&A</title>
+<style>
+
     :root {
       color-scheme: light;
       --paper:#f5f0e9; --ink:#272328; --muted:#6d6065;
@@ -15,8 +17,7 @@
     }
     * {box-sizing:border-box}
     body {margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-    <main id="protected-content" hidden>
-    {width:min(100% - 36px,670px);margin:0 auto;padding:clamp(36px,8vw,95px) 0 42px}
+    main {width:min(100% - 36px,670px);margin:0 auto;padding:clamp(36px,8vw,95px) 0 42px}
     .eyebrow {color:var(--accent);font-size:.77rem;letter-spacing:.18em;text-transform:uppercase;font-weight:750;margin:0 0 16px}
     h1 {font-family:Georgia,"Times New Roman",serif;font-size:clamp(3rem,9vw,5.6rem);font-weight:400;line-height:.98;letter-spacing:-.06em;margin:0 0 24px;overflow-wrap:anywhere}
     h1 em {color:var(--accent);font-weight:400}
@@ -35,140 +36,144 @@
     .answer p:last-child {margin:0}
     footer {margin-top:42px;font:italic 1.15rem Georgia,serif;color:var(--accent)}
     @media(max-width:420px){main{width:calc(100% - 40px)}.answer{padding-right:12px}summary{padding:18px 0}}
-  </style>
+  
+[hidden]{display:none!important}
+.welcome,.answer,footer{white-space:pre-wrap}
+a{color:var(--accent);text-decoration:underline;overflow-wrap:anywhere}
+.gate{width:min(calc(100% - 40px),380px);margin:0 auto;padding:clamp(50px,14vh,130px) 0}
+.gate h1{font-size:clamp(2.6rem,9vw,4.2rem)}
+.gate form{display:grid;gap:12px}
+.gate input,.gate button,.lock{font:inherit;border:1px solid var(--line);border-radius:8px;min-height:48px;padding:12px 14px}
+.gate input{width:100%;background:var(--white);color:var(--ink)}
+.gate button{background:var(--accent);color:white;cursor:pointer;border-color:var(--accent);font-weight:650}
+.gate button:disabled{opacity:.6;cursor:wait}
+#message{font-size:.92rem;color:var(--accent);min-height:1.6em}
+.lock{display:block;margin:24px auto 0;color:var(--accent);background:none;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+</style>
 </head>
 <body>
-  <main>
-    <!-- ==========================================================
-         HIER KANNST DU ALLES ANPASSEN.
-         Die Seite braucht kein JavaScript. Ändere nur den Text zwischen
-         den HTML-Tags. Die Tags selbst bitte stehen lassen.
-         Für Absätze: <p>Neuer Absatz</p>
-         Für fett: <strong>Text</strong>
-         Für Links: <a href="https://beispiel.at">Linktext</a>
-         Tipp: & als &amp; schreiben, < als &lt; und > als &gt;.
-         ========================================================== -->
-
-    <!-- 1. ÜBERSCHRIFT UND WELCOME-TEXT -->
-    <header>
-      <p class="eyebrow">FAQ</p>
-      <h1>Frequently asked Questions.</h1>
-      <div class="welcome">
-        <p>Hi! Wenn du hier gelandet bist, hast du vermutlich eine Frage zu meiner Beziehung gestellt, die ich schon öfter gehört habe.</p>
-        </div>
-    </header>
-
-    <!-- 2. FRAGEN & ANTWORTEN
-         Eine Frage besteht immer aus dem vollständigen <details>-Block.
-         - Frage in <summary> ... </summary>
-         - Antwort in <div class="answer"> ... </div>
-         - Weitere Fragen: Den gesamten Block kopieren und darunter einfügen.
-         - Löschen: Den gesamten Block entfernen.
-         - Mehrere Absätze: Mehrere <p> ... </p> innerhalb von .answer.
-         Die folgenden Texte sind nur Beispiele, keine Angaben zu deiner Beziehung. -->
-    <section class="questions" aria-label="Fragen und Antworten">
-
-
-        <details>
-        <summary>Was ist Polyamorie? </summary>
-        <div class="answer">
-          <p>Polyamorie heißt „mehr als eine/n lieben“ (obwohl man dafür theoretisch keine/n Partner:in braucht).
-            Es beschreibt eine Haltung, die es ermöglicht, Liebe und Beziehungen, egal ob platonisch oder romantisch, neu zu denken und nach eigenen, selbstbestimmten Werten zu leben. 
-          </p>
-        </div>
-      </details>
-      
-      <details>
-        <summary>Poly? Heißt das, ihr seid alle drei zusammen?</summary>
-        <div class="answer">
-          <p>Nein. Wir sind ein V, d.h. ich date die beiden anderen einzeln (="hinge"). Sie daten sich nicht.</p>
-        </div>
-      </details>
-
-      <details>
-        <summary>Aber daten die beiden auch andere Personen?</summary>
-        <div class="answer">
-          <p>Hin und wieder!</p>
-        </div>
-      </details>
-
-         <details>
-        <summary>Aber seid ihr nicht eifersüchtig?</summary>
-        <div class="answer">
-          <p>Eifersucht ist eine Emotion, die da sein darf. Viel intensiver ist aber die Freude, wenn es den Partner:innen gut geht (="compersion").</p>
-        </div>
-      </details>
-
-      <details>
-        <summary>Aber ist das nicht stressig?</summary>
-        <div class="answer">
-          <p>Nicht stressiger als das Leben mit mehreren engen Freund:innen (die ich auch habe!).</p>
-          </div>
-      </details>
-
-      <details>
-        <summary>Weiß deine Familie davon?</summary>
-        <div class="answer">
-          <p>Yep.</p>
-          </div>
-      </details>
-
-          <details>
-        <summary>Wer ist dein Liebling??</summary>
-        <div class="answer">
-          <p>Ich ranke meine Partner:innen nicht!</p>
-          </div>
-      </details>
-
-    <!-- 3. ABSCHLUSSTEXT: nach Belieben ändern oder löschen. -->
-    <footer>Thanks for being curious. Mehr infos hier:
-  <a href="https://www.polyamorie.ch/" target="_blank" rel="noopener noreferrer">
-    Polyamorie und alternative Beziehungsformen
-  </a>
-</p> </footer>
-  </main>
-  <div id="password-gate" style="max-width:320px;margin:15vh auto;padding:24px;text-align:center;">
-
-  <h2>For curious eyes only. ♡</h2>
-
-  <p>Enter the password to continue.</p>
-
-  <form id="password-form">
-    <input
-      type="password"
-      id="password-input"
-      placeholder="Password"
-      aria-label="Passwort"
-      required
-      style="width:100%;padding:12px;border:1px solid #ddcdd1;border-radius:8px;font-size:16px;"
-    >
-
-    <button type="submit"
-      style="width:100%;margin-top:12px;padding:12px;background:#933e5c;color:white;border:0;border-radius:8px;font-size:16px;cursor:pointer;">
-      Unlock ♡
-    </button>
+<section class="gate" id="gate">
+  <p class="eyebrow">Private Q&A</p>
+  <h1>For curious<br>eyes <em>only.</em></h1>
+  <form id="unlock-form">
+    <label for="password">Enter the password to continue.</label>
+    <input id="password" type="password" autocomplete="current-password" required placeholder="Password">
+    <button id="unlock" type="submit">Unlock ♡</button>
   </form>
-
-  <p id="password-error" style="color:#933e5c;"></p>
-
-</div>
-
+  <p id="message" role="status" aria-live="polite"></p>
+  <noscript>Bitte aktiviere JavaScript, um die Seite zu entschlüsseln.</noscript>
+</section>
+<main id="content" hidden></main>
+<button class="lock" id="lock" type="button" hidden>Lock again</button>
+<!-- Only encrypted data, never the password or plaintext FAQ. -->
+<script type="application/json" id="qanda-encrypted-payload">{"version":1,"kdf":"PBKDF2-SHA256","iterations":600000,"algorithm":"AES-256-GCM","salt":"lBB/wId5vLiR2DR0X5qwuQ==","iv":"1gY2KhVZbhIYivm/","ciphertext":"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"}</script>
 <script>
-  // HIER DEIN PASSWORT EINTRAGEN
-  const PASSWORD = "nfh";
+// QANDA encrypted envelope v1. Web Crypto primitives; no custom cipher.
+// A fresh random salt and IV are generated on EVERY export.
+const ITERATIONS = 600000;
+const enc = new TextEncoder(), dec = new TextDecoder('utf-8', {fatal:true});
+function to64(bytes) {
+  let out = '';
+  for (let i=0;i<bytes.length;i+=8192) out += String.fromCharCode(...bytes.subarray(i,i+8192));
+  return btoa(out);
+}
+function from64(s) {
+  if(typeof s !== 'string' || s.length > 6500000 || !/^[A-Za-z0-9+/]*={0,2}$/.test(s)) throw Error('Ungültige Datei.');
+  return Uint8Array.from(atob(s),x=>x.charCodeAt(0));
+}
+function requireCrypto(){
+  if(!globalThis.crypto?.subtle) throw Error('Verschlüsselung ist in diesem Browser nicht verfügbar. Öffne die Datei in einem aktuellen Browser (Chrome, Firefox, Edge oder Safari).');
+}
+async function derive(password,salt){
+  requireCrypto();
+  const material = await crypto.subtle.importKey('raw',enc.encode(password),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:ITERATIONS,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+}
+function checkContent(c) {
+  if(!c || typeof c !== 'object' || !Array.isArray(c.questions) || c.questions.length>300 ||
+    !['eyebrow','title','welcome','footer'].every(k=>typeof c[k]==='string') ||
+    !c.questions.every(q=>q && typeof q.question==='string' && typeof q.answer==='string')) throw Error('Ungültiger FAQ-Inhalt.');
+  return {eyebrow:c.eyebrow,title:c.title,welcome:c.welcome,footer:c.footer,questions:c.questions.map(q=>({question:q.question,answer:q.answer}))};
+}
+async function encryptContent(content,password){
+  requireCrypto();
+  const data=enc.encode(JSON.stringify(checkContent(content)));
+  if(data.length>2000000) throw Error('Die Inhalte sind zu groß.');
+  const salt=crypto.getRandomValues(new Uint8Array(16));
+  const iv=crypto.getRandomValues(new Uint8Array(12));
+  const key=await derive(password,salt);
+  const cipher=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv,tagLength:128},key,data));
+  return {version:1,kdf:'PBKDF2-SHA256',iterations:ITERATIONS,algorithm:'AES-256-GCM',salt:to64(salt),iv:to64(iv),ciphertext:to64(cipher)};
+}
+async function decryptContent(p,password){
+  requireCrypto();
+  if(!p || p.version!==1 || p.kdf!=='PBKDF2-SHA256' || p.iterations!==ITERATIONS || p.algorithm!=='AES-256-GCM') throw Error('Unbekanntes Dateiformat.');
+  const salt=from64(p.salt),iv=from64(p.iv),cipher=from64(p.ciphertext);
+  if(salt.length!==16 || iv.length!==12 || cipher.length<16 || cipher.length>2000016) throw Error('Ungültige Datei.');
+  const key=await derive(password,salt);
+  const data=await crypto.subtle.decrypt({name:'AES-GCM',iv,tagLength:128},key,cipher);
+  return checkContent(JSON.parse(dec.decode(data)));
+}
 
-  document.getElementById("password-form")
-    .addEventListener("submit", function(event) {
-      event.preventDefault();
+// Import/render ONLY basic formatting. Template contents are inert; no scripts,
+// CSS, images, handlers, forms or other arbitrary HTML are transferred.
+const ALLOWED=new Set(['P','BR','EM','I','STRONG','B','UL','OL','LI','A','BLOCKQUOTE','CODE','SPAN']);
+const BLOCKED=new Set(['SCRIPT','STYLE','IFRAME','OBJECT','EMBED','SVG','MATH','TEMPLATE','IMG','LINK','META','FORM','INPUT','BUTTON','VIDEO','AUDIO','SOURCE']);
+function safeFragment(markup){
+  const t=document.createElement('template');t.innerHTML=String(markup);
+  const frag=document.createDocumentFragment();
+  function visit(node,target){
+    if(node.nodeType===3){target.append(document.createTextNode(node.textContent));return;}
+    if(node.nodeType!==1 || BLOCKED.has(node.tagName))return;
+    if(!ALLOWED.has(node.tagName)){for(const ch of node.childNodes)visit(ch,target);return;}
+    const out=document.createElement(node.tagName.toLowerCase());
+    if(node.tagName==='A'){
+      try{const u=new URL(node.getAttribute('href')||'');if(['http:','https:','mailto:'].includes(u.protocol)){out.href=u.href;out.target='_blank';out.rel='noopener noreferrer';}}catch{}
+    }
+    for(const ch of node.childNodes)visit(ch,out);target.append(out);
+  }
+  for(const node of t.content.childNodes)visit(node,frag);
+  return frag;
+}
+function renderContent(data,target){
+  const c=checkContent(data);target.replaceChildren();
+  const header=document.createElement('header');
+  const label=document.createElement('p');label.className='eyebrow';label.textContent=c.eyebrow;
+  const h=document.createElement('h1');h.append(safeFragment(c.title));
+  const welcome=document.createElement('div');welcome.className='welcome';welcome.append(safeFragment(c.welcome));
+  header.append(label,h,welcome);target.append(header);
+  const questions=document.createElement('section');questions.className='questions';questions.setAttribute('aria-label','Fragen und Antworten');
+  for(const q of c.questions){
+    const d=document.createElement('details'),s=document.createElement('summary'),a=document.createElement('div');
+    s.textContent=q.question;a.className='answer';a.append(safeFragment(q.answer));d.append(s,a);questions.append(d);
+  }
+  target.append(questions);
+  if(c.footer.trim()){const f=document.createElement('footer');f.append(safeFragment(c.footer));target.append(f);}
+}
 
-      if (document.getElementById("password-input").value === PASSWORD) {
-        document.getElementById("password-gate").hidden = true;
-        document.getElementById("protected-content").hidden = false;
-      } else {
-        document.getElementById("password-error").textContent =
-          "Nice try. ;p";
-      }
-  });
+const $=id=>document.getElementById(id);
+let unlocked=false,busy=false;
+$('unlock-form').addEventListener('submit',async e=>{
+  e.preventDefault();if(busy)return;busy=true;
+  const pw=$('password').value;$('password').value='';$('unlock').disabled=true;$('message').textContent='Unlocking…';
+  try{
+    requireCrypto();
+    const data=await decryptContent(JSON.parse($('qanda-encrypted-payload').textContent),pw);
+    renderContent(data,$('content'));
+    $('gate').hidden=true;$('content').hidden=false;$('lock').hidden=false;unlocked=true;
+    $('message').textContent='';window.scrollTo(0,0);
+  }catch(err){
+    $('message').textContent=globalThis.crypto?.subtle?'Das Passwort ist falsch oder die Datei ist beschädigt.':err.message;
+    $('password').focus();
+  }finally{busy=false;$('unlock').disabled=false;}
+});
+function lockAgain(){
+  $('content').replaceChildren();$('content').hidden=true;$('lock').hidden=true;$('gate').hidden=false;$('password').value='';$('message').textContent='';unlocked=false;
+}
+$('lock').addEventListener('click',()=>{lockAgain();window.scrollTo(0,0);$('password').focus();});
+// No session/local storage. Relock if navigating back after leaving the page.
+window.addEventListener('pagehide',()=>{if(unlocked)lockAgain();});
 </script>
 </body>
 </html>
