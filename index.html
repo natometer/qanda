@@ -6,42 +6,39 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<meta name="theme-color" content="#f5f0e9">
+<meta name="theme-color" content="#ffffff">
 <title>Private Q&A</title>
 <style>
 
-    :root {
-      color-scheme: light;
-      --paper:#f5f0e9; --ink:#272328; --muted:#6d6065;
-      --accent:#933e5c; --line:#ddcdd1; --white:#fffcf8;
-    }
-    * {box-sizing:border-box}
-    body {margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-    main {width:min(100% - 36px,670px);margin:0 auto;padding:clamp(36px,8vw,95px) 0 42px}
-    .eyebrow {color:var(--accent);font-size:.77rem;letter-spacing:.18em;text-transform:uppercase;font-weight:750;margin:0 0 16px}
-    h1 {font-family:Georgia,"Times New Roman",serif;font-size:clamp(3rem,9vw,5.6rem);font-weight:400;line-height:.98;letter-spacing:-.06em;margin:0 0 24px;overflow-wrap:anywhere}
-    h1 em {color:var(--accent);font-weight:400}
-    .welcome {margin:0 0 36px;max-width:57ch;color:var(--muted);font-size:clamp(1.02rem,2.4vw,1.15rem)}
-    .welcome p {margin:0 0 12px}
-    .questions {border-top:1px solid var(--line)}
-    details {border-bottom:1px solid var(--line)}
-    summary {list-style:none;display:flex;align-items:center;justify-content:space-between;gap:14px;cursor:pointer;padding:21px 0;font-weight:650;font-size:clamp(1rem,3vw,1.19rem);line-height:1.45}
-    summary::-webkit-details-marker {display:none}
-    summary::after {content:"+";display:grid;place-items:center;flex:0 0 34px;height:34px;border:1px solid var(--line);border-radius:50%;font-size:1.4rem;line-height:1;color:var(--accent);font-weight:400}
-    details[open] summary::after {content:"−";background:var(--accent);border-color:var(--accent);color:white}
-    details[open] summary {color:var(--accent)}
-    summary:focus-visible {outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
-    .answer {padding:0 48px 23px 0;overflow-wrap:anywhere}
-    .answer p {margin:0 0 12px}
-    .answer p:last-child {margin:0}
-    footer {margin-top:42px;font:italic 1.15rem Georgia,serif;color:var(--accent)}
-    @media(max-width:420px){main{width:calc(100% - 40px)}.answer{padding-right:12px}summary{padding:18px 0}}
-  
+:root{color-scheme:light;--paper:#fff;--ink:#17202a;--muted:#505b62;--accent:#b51d68;--line:#d5dce0;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{width:min(calc(100% - 40px),720px);margin:0 auto;padding:clamp(34px,8vw,82px) 0 42px}
+main::before{content:"";display:block;width:94px;height:7px;background:linear-gradient(to right,#16a0bc 0 25%,#d42d87 25% 50%,#f0a52b 50% 75%,#559f75 75% 100%);margin-bottom:28px}
+.eyebrow{font-size:.84rem;font-weight:650;margin:0 0 12px;color:var(--muted)}
+h1{font-family:inherit;font-size:clamp(2.5rem,8vw,4.7rem);font-weight:750;line-height:1.04;letter-spacing:-.05em;margin:0 0 22px;overflow-wrap:anywhere}
+h1 em,h1 i{font-style:normal;color:inherit;font-weight:inherit}
+.welcome{margin:0 0 30px;max-width:65ch;color:var(--ink);font-size:clamp(1rem,2.4vw,1.12rem)}
+.welcome p{margin:0 0 12px}
+.questions{border-top:2px solid var(--ink)}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:14px;cursor:pointer;padding:20px 0;font-weight:650;font-size:clamp(1rem,3vw,1.16rem);line-height:1.45}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";display:grid;place-items:center;flex:0 0 32px;height:32px;font-size:1.55rem;font-weight:400;color:var(--accent)}
+details[open] summary::after{content:"−"}
+details[open] summary{color:var(--accent)}
+summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.answer{padding:0 35px 22px 0;overflow-wrap:anywhere}
+.answer p{margin:0 0 12px}
+.answer p:last-child{margin:0}
+footer{margin-top:32px;color:var(--muted);font:inherit}
+@media(max-width:420px){main{width:calc(100% - 36px)}.answer{padding-right:8px}summary{padding:18px 0}}
+
 [hidden]{display:none!important}
 .welcome,.answer,footer{white-space:pre-wrap}
 a{color:var(--accent);text-decoration:underline;overflow-wrap:anywhere}
 .gate{width:min(calc(100% - 40px),380px);margin:0 auto;padding:clamp(50px,14vh,130px) 0}
-.gate h1{font-size:clamp(2.6rem,9vw,4.2rem)}
+.gate h1{font:700 clamp(1.7rem,5vw,2.2rem)/1.2 system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 20px}
 .gate form{display:grid;gap:12px}
 .gate input,.gate button,.lock{font:inherit;border:1px solid var(--line);border-radius:8px;min-height:48px;padding:12px 14px}
 .gate input{width:100%;background:var(--white);color:var(--ink)}
@@ -54,20 +51,18 @@ a{color:var(--accent);text-decoration:underline;overflow-wrap:anywhere}
 </head>
 <body>
 <section class="gate" id="gate">
-  <p class="eyebrow">Private Q&A</p>
-  <h1>For curious<br>eyes <em>only.</em></h1>
+  <h1>Zugang:</h1>
   <form id="unlock-form">
-    <label for="password">Enter the password to continue.</label>
-    <input id="password" type="password" autocomplete="current-password" required placeholder="Password">
-    <button id="unlock" type="submit">Unlock ♡</button>
+    <input id="password" type="password" autocomplete="current-password" aria-label="Passwort" required placeholder="Passwort">
+    <button id="unlock" type="submit">Öffnen</button>
   </form>
   <p id="message" role="status" aria-live="polite"></p>
   <noscript>Bitte aktiviere JavaScript, um die Seite zu entschlüsseln.</noscript>
 </section>
 <main id="content" hidden></main>
-<button class="lock" id="lock" type="button" hidden>Lock again</button>
+<button class="lock" id="lock" type="button" hidden>Sperren</button>
 <!-- Only encrypted data, never the password or plaintext FAQ. -->
-<script type="application/json" id="qanda-encrypted-payload">{"version":1,"kdf":"PBKDF2-SHA256","iterations":600000,"algorithm":"AES-256-GCM","salt":"asFwbxrQeBjKKPW/Jv8Xkw==","iv":"m9aSYZdti7ShcNCX","ciphertext":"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"}</script>
+<script type="application/json" id="qanda-encrypted-payload">{"version":1,"kdf":"PBKDF2-SHA256","iterations":600000,"algorithm":"AES-256-GCM","salt":"YghwCK2YSKUUsB0NHu1WNQ==","iv":"qpYvdvv3w2scMxwz","ciphertext":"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"}</script>
 <script>
 // QANDA encrypted envelope v1. Web Crypto primitives; no custom cipher.
 // A fresh random salt and IV are generated on EVERY export.
@@ -156,7 +151,7 @@ const $=id=>document.getElementById(id);
 let unlocked=false,busy=false;
 $('unlock-form').addEventListener('submit',async e=>{
   e.preventDefault();if(busy)return;busy=true;
-  const pw=$('password').value;$('password').value='';$('unlock').disabled=true;$('message').textContent='Unlocking…';
+  const pw=$('password').value;$('password').value='';$('unlock').disabled=true;$('message').textContent='Wird geöffnet…';
   try{
     requireCrypto();
     const data=await decryptContent(JSON.parse($('qanda-encrypted-payload').textContent),pw);
