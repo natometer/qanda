@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Bitte keine Suchmaschinen-Indexierung. Das ist KEIN Passwortschutz. -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f5f0e9">
+  <title>Relationship Q&A</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper:#f5f0e9; --ink:#272328; --muted:#6d6065;
+      --accent:#933e5c; --line:#ddcdd1; --white:#fffcf8;
+    }
+    * {box-sizing:border-box}
+    body {margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    main {width:min(100% - 36px,670px);margin:0 auto;padding:clamp(36px,8vw,95px) 0 42px}
+    .eyebrow {color:var(--accent);font-size:.77rem;letter-spacing:.18em;text-transform:uppercase;font-weight:750;margin:0 0 16px}
+    h1 {font-family:Georgia,"Times New Roman",serif;font-size:clamp(3rem,9vw,5.6rem);font-weight:400;line-height:.98;letter-spacing:-.06em;margin:0 0 24px;overflow-wrap:anywhere}
+    h1 em {color:var(--accent);font-weight:400}
+    .welcome {margin:0 0 36px;max-width:57ch;color:var(--muted);font-size:clamp(1.02rem,2.4vw,1.15rem)}
+    .welcome p {margin:0 0 12px}
+    .questions {border-top:1px solid var(--line)}
+    details {border-bottom:1px solid var(--line)}
+    summary {list-style:none;display:flex;align-items:center;justify-content:space-between;gap:14px;cursor:pointer;padding:21px 0;font-weight:650;font-size:clamp(1rem,3vw,1.19rem);line-height:1.45}
+    summary::-webkit-details-marker {display:none}
+    summary::after {content:"+";display:grid;place-items:center;flex:0 0 34px;height:34px;border:1px solid var(--line);border-radius:50%;font-size:1.4rem;line-height:1;color:var(--accent);font-weight:400}
+    details[open] summary::after {content:"−";background:var(--accent);border-color:var(--accent);color:white}
+    details[open] summary {color:var(--accent)}
+    summary:focus-visible {outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+    .answer {padding:0 48px 23px 0;overflow-wrap:anywhere}
+    .answer p {margin:0 0 12px}
+    .answer p:last-child {margin:0}
+    footer {margin-top:42px;font:italic 1.15rem Georgia,serif;color:var(--accent)}
+    @media(max-width:420px){main{width:calc(100% - 40px)}.answer{padding-right:12px}summary{padding:18px 0}}
+  </style>
+</head>
+<body>
+  <main>
+    <!-- ==========================================================
+         HIER KANNST DU ALLES ANPASSEN.
+         Die Seite braucht kein JavaScript. Ändere nur den Text zwischen
+         den HTML-Tags. Die Tags selbst bitte stehen lassen.
+         Für Absätze: <p>Neuer Absatz</p>
+         Für fett: <strong>Text</strong>
+         Für Links: <a href="https://beispiel.at">Linktext</a>
+         Tipp: & als &amp; schreiben, < als &lt; und > als &gt;.
+         ========================================================== -->
+
+    <!-- 1. ÜBERSCHRIFT UND WELCOME-TEXT -->
+    <header>
+      <p class="eyebrow">The relationship edition</p>
+      <h1>Frequently<br>asked <em>questions.</em></h1>
+      <div class="welcome">
+        <p>Hi! Wenn du hier gelandet bist, hast du vermutlich eine Frage zu meiner Beziehung gestellt, die ich schon öfter gehört habe.</p>
+        <p>Also: Willkommen in meinem kleinen FAQ! ♡</p>
+      </div>
+    </header>
+
+    <!-- 2. FRAGEN & ANTWORTEN
+         Eine Frage besteht immer aus dem vollständigen <details>-Block.
+         - Frage in <summary> ... </summary>
+         - Antwort in <div class="answer"> ... </div>
+         - Weitere Fragen: Den gesamten Block kopieren und darunter einfügen.
+         - Löschen: Den gesamten Block entfernen.
+         - Mehrere Absätze: Mehrere <p> ... </p> innerhalb von .answer.
+         Die folgenden Texte sind nur Beispiele, keine Angaben zu deiner Beziehung. -->
+    <section class="questions" aria-label="Fragen und Antworten">
+
+      <details>
+        <summary>Wie habt ihr euch kennengelernt?</summary>
+        <div class="answer">
+          <p>Hier kommt meine Antwort hin.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Wie lange seid ihr schon zusammen?</summary>
+        <div class="answer">
+          <p>Hier kommt meine Antwort hin.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Wie funktioniert eure Beziehung im Alltag?</summary>
+        <div class="answer">
+          <p>Hier kommt meine Antwort hin.</p>
+          <p>Hier kannst du bei Bedarf einen zweiten Absatz ergänzen.</p>
+        </div>
+      </details>
+
+      <!-- Weitere vollständige <details>-Blöcke hier einfügen. -->
+    </section>
+
+    <!-- 3. ABSCHLUSSTEXT: nach Belieben ändern oder löschen. -->
+    <footer>Thanks for being curious. ♡</footer>
+  </main>
+</body>
+</html>
